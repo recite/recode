@@ -26,7 +26,7 @@ One reason researchers do not cite software is that they don't see others doing 
 
 ## Scripts
 
-* Script to draw random lists of R maintainer addresses [here](scripts/email_R_maintainers.R)
+* Script to draw random lists of R maintainer addresses [here](scripts/email_R_maintainers.R). It draws from the current CRAN database. The seed alone cannot recover the historical lists. Wave sizes vary, and the script neither enforces a daily limit nor sends messages.
 * Script for producing similar messages in Python [here](scripts/cite.py)
 * Example of the `.onAttach` message using the citation function [here](scripts/cite.R)
 
