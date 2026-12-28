@@ -1,38 +1,27 @@
-# Add this to __init__.py
+"""In __init__.py, replace MyPackage with the distribution name."""
 
-import pkg_resources
-
-# Retrieve package metadata
-metadata = pkg_resources.get_distribution('MyPackage')
-
-# Create citation message
-citation_message = f"Welcome to {metadata.key} v{metadata.version}!"
-citation_message += f"\nThank you for using {metadata.key} by {metadata.author}."
-
-# Print citation message when the package is imported
-print(citation_message)
-
-## Another way to solve it is to just add print statements to __init__.py
-
-## Another way is via warnings
 import warnings
-from pkg_resources import get_distribution, DistributionNotFound
-def issue_citation_warning():
+from importlib.metadata import PackageNotFoundError, metadata
+
+
+def citation_message():
     try:
-        # Retrieve package metadata from setup.py
-        distribution = get_distribution('your-package-name')
-        metadata = distribution.get_metadata(distribution.PKG_INFO)
+        info = metadata("MyPackage")
+    except PackageNotFoundError:
+        return None
 
-        # Create the citation message
-        citation_message = f"Welcome to {metadata['Name']} v{metadata['Version']}!"
-        citation_message += f"\nThank you for using {metadata['Name']} by {metadata['Author']}."
+    author = info.get("Author")
+    credit = f" by {author}" if author else ""
+    return f"Please cite {info['Name']} v{info['Version']}{credit}."
 
-        # Issue the warning with the citation message
-        warnings.warn(citation_message, UserWarning)
 
-    except DistributionNotFound:
-        # Package distribution not found, unable to retrieve metadata
-        pass
+def issue_citation_warning():
+    message = citation_message()
+    if message:
+        warnings.warn(message, UserWarning, stacklevel=2)
 
-issue_citation_warning()
 
+# For a filterable warning, replace this block with issue_citation_warning().
+message = citation_message()
+if message:
+    print(message)
