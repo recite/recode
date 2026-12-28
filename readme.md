@@ -26,7 +26,7 @@ One reason researchers do not cite software is that they don't see others doing 
 
 ## Scripts
 
-* Script to email a random sample of R maintainers [here](scripts/email_R_maintainers.R)
+* Script to draw random lists of R maintainer addresses [here](scripts/email_R_maintainers.R)
 * Script for producing similar messages in Python [here](scripts/cite.py)
 * Example of the `.onAttach` message using the citation function [here](scripts/cite.R)
 
